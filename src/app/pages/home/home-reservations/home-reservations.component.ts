@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   FormGroup,
@@ -22,6 +22,7 @@ const IMPORTS = [ButtonComponent, ModalComponent];
   selector: 'app-home-reservations',
   imports: [...NG_IMPORTS, ...IMPORTS],
   templateUrl: './home-reservations.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './home-reservations.component.scss',
 })
 export class HomeReservationsComponent implements OnInit {

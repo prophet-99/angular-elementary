@@ -5,6 +5,7 @@ import {
   inject,
   signal,
   viewChild,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 
@@ -19,6 +20,7 @@ const IMPORTS = [HomeCardComponent];
   selector: 'app-home-movies',
   imports: [...IMPORTS],
   templateUrl: './home-movies.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './home-movies.component.scss',
 })
 export class HomeMoviesComponent {

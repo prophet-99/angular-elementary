@@ -1,4 +1,4 @@
-import { Component, inject, input, output } from '@angular/core';
+import { Component, inject, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
 
 import { ModalEventBusService } from './modal.event-bus.service';
@@ -11,6 +11,7 @@ const IMPORTS = [ButtonComponent];
   selector: 'app-modal',
   imports: [...NG_IMPORTS, ...IMPORTS],
   templateUrl: './modal.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './modal.component.scss',
 })
 export class ModalComponent {
