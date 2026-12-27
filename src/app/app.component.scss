@@ -1,0 +1,18 @@
+.navigation-loading {
+  position: fixed;
+  z-index: 1000;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid #53675c;
+  border-radius: 0.75rem;
+  background: #222b24;
+  color: #fff;
+  box-shadow: 0 0.5rem 2rem #0008;
+  &__spinner { width: 1.1rem; height: 1.1rem; border: 2px solid #ffffff55; border-top-color: var(--primary-color); border-radius: 50%; animation: spin 0.8s linear infinite; }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .navigation-loading__spinner { animation: none; } }

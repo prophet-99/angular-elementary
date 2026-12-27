@@ -1,5 +1,5 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Router, RouterOutlet } from '@angular/router';
 
 import { NavbarComponent } from '@core/components';
 
@@ -13,4 +13,6 @@ const COMPONENTS = [NavbarComponent];
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.component.scss',
 })
-export class AppComponent {}
+export class AppComponent {
+  readonly router = inject(Router);
+}

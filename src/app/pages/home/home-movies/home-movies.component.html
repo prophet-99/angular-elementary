@@ -12,6 +12,8 @@
 
 <article class="sh-movies-container">
   @for (popularMovie of filteredMovies(); track popularMovie?.id) {
-  <app-home-card [movie]="popularMovie" />
+  <a class="sh-movie-link" [routerLink]="['/movies', popularMovie.id]" [attr.aria-label]="'Ver detalle de ' + popularMovie.title">
+    <app-home-card [movie]="popularMovie" />
+  </a>
   }
 </article>

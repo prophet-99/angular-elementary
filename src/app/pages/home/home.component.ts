@@ -22,7 +22,6 @@ const IMPORTS = [
   selector: 'app-home',
   imports: [...NG_IMPORTS, ...IMPORTS],
   templateUrl: './home.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './home.component.scss',
 })
 export class HomeComponent {

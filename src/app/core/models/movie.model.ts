@@ -34,3 +34,17 @@ export interface MovieDb {
   vote_average: number;
   vote_count: number;
 }
+
+/** Campos de GET /movie/{id} utilizados en la pantalla de detalle. */
+export interface MovieDetail {
+  id: number;
+  title: string;
+  original_title: string;
+  overview: string;
+  poster_path: string | null;
+  release_date: string;
+  runtime: number | null;
+  vote_average: number;
+  vote_count: number;
+  genres: { id: number; name: string }[];
+}

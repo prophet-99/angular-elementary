@@ -1,22 +1,70 @@
 <form class="sh-reservation-form" [formGroup]="reservationForm">
-  <article class="sh-reservation-form__field">
+  <article class="sh-reservation-field">
     <label for="date-reservation">Elegir fecha</label>
     <input
       type="date"
       id="date-reservation"
       formControlName="dateReservation"
+      [attr.aria-invalid]="
+        reservationForm.get('dateReservation')?.invalid &&
+        (reservationForm.get('dateReservation')?.touched ||
+          reservationForm.get('dateReservation')?.dirty)
+          ? 'true'
+          : null
+      "
+      [attr.aria-describedby]="
+        reservationForm.get('dateReservation')?.invalid &&
+        (reservationForm.get('dateReservation')?.touched ||
+          reservationForm.get('dateReservation')?.dirty)
+          ? 'date-reservation-error'
+          : null
+      "
     />
+    @if (
+      reservationForm.get('dateReservation')?.invalid &&
+      (reservationForm.get('dateReservation')?.touched ||
+        reservationForm.get('dateReservation')?.dirty)
+    ) {
+      <span class="sh-reservation-field__error" id="date-reservation-error">
+        @if (reservationForm.get('dateReservation')?.hasError('required')) {
+          Selecciona una fecha.
+        }
+      </span>
+    }
   </article>
-
-  <article class="sh-reservation-form__field">
+  <article class="sh-reservation-field">
     <label for="time-reservation">Elegir hora</label>
     <input
       type="time"
       id="time-reservation"
       formControlName="timeReservation"
+      [attr.aria-invalid]="
+        reservationForm.get('timeReservation')?.invalid &&
+        (reservationForm.get('timeReservation')?.touched ||
+          reservationForm.get('timeReservation')?.dirty)
+          ? 'true'
+          : null
+      "
+      [attr.aria-describedby]="
+        reservationForm.get('timeReservation')?.invalid &&
+        (reservationForm.get('timeReservation')?.touched ||
+          reservationForm.get('timeReservation')?.dirty)
+          ? 'time-reservation-error'
+          : null
+      "
     />
+    @if (
+      reservationForm.get('timeReservation')?.invalid &&
+      (reservationForm.get('timeReservation')?.touched ||
+        reservationForm.get('timeReservation')?.dirty)
+    ) {
+      <span class="sh-reservation-field__error" id="time-reservation-error">
+        @if (reservationForm.get('timeReservation')?.hasError('required')) {
+          Selecciona una hora.
+        }
+      </span>
+    }
   </article>
-
   <app-button
     text="Reservar ticket"
     [isDisabled]="reservationForm.invalid"
@@ -28,54 +76,300 @@
   (onAccept)="saveReservation()"
   [preventAction]="modalReservationForm.invalid"
 >
-  <h1 class="sh-reservation-modal__title">Reservar Ticket</h1>
+  <h1 class="sh-reservation-modal__title">Reservar ticket</h1>
+  <p class="sh-reservation-modal__description">
+    Completa tus datos para confirmar la reserva.
+  </p>
   <form class="sh-reservation-modal" [formGroup]="modalReservationForm">
-    <article>
-      <label for="reservation-date">Fecha:</label>
+    <article class="sh-reservation-field">
+      <label for="reservation-date">Fecha</label>
       <input
         type="date"
         id="reservation-date"
         formControlName="dateReservation"
+        [attr.aria-invalid]="
+          modalReservationForm.get('dateReservation')?.invalid &&
+          (modalReservationForm.get('dateReservation')?.touched ||
+            modalReservationForm.get('dateReservation')?.dirty)
+            ? 'true'
+            : null
+        "
+        [attr.aria-describedby]="
+          modalReservationForm.get('dateReservation')?.invalid &&
+          (modalReservationForm.get('dateReservation')?.touched ||
+            modalReservationForm.get('dateReservation')?.dirty)
+            ? 'reservation-date-error'
+            : null
+        "
       />
+      @if (
+        modalReservationForm.get('dateReservation')?.invalid &&
+        (modalReservationForm.get('dateReservation')?.touched ||
+          modalReservationForm.get('dateReservation')?.dirty)
+      ) {
+        <span class="sh-reservation-field__error" id="reservation-date-error">
+          @if (
+            modalReservationForm.get('dateReservation')?.hasError('required')
+          ) {
+            Selecciona una fecha.
+          }
+        </span>
+      }
     </article>
-
-    <article>
-      <label for="reservation-time">Hora:</label>
+    <article class="sh-reservation-field">
+      <label for="reservation-time">Hora</label>
       <input
         type="time"
         id="reservation-time"
         formControlName="timeReservation"
+        [attr.aria-invalid]="
+          modalReservationForm.get('timeReservation')?.invalid &&
+          (modalReservationForm.get('timeReservation')?.touched ||
+            modalReservationForm.get('timeReservation')?.dirty)
+            ? 'true'
+            : null
+        "
+        [attr.aria-describedby]="
+          modalReservationForm.get('timeReservation')?.invalid &&
+          (modalReservationForm.get('timeReservation')?.touched ||
+            modalReservationForm.get('timeReservation')?.dirty)
+            ? 'reservation-time-error'
+            : null
+        "
       />
+      @if (
+        modalReservationForm.get('timeReservation')?.invalid &&
+        (modalReservationForm.get('timeReservation')?.touched ||
+          modalReservationForm.get('timeReservation')?.dirty)
+      ) {
+        <span class="sh-reservation-field__error" id="reservation-time-error">
+          @if (
+            modalReservationForm.get('timeReservation')?.hasError('required')
+          ) {
+            Selecciona una hora.
+          }
+        </span>
+      }
     </article>
 
-    <article>
-      <label for="user-names">Nombres:</label>
-      <input type="text" id="user-names" formControlName="fullName" />
+    <article class="sh-reservation-field">
+      <label for="user-names">Nombres</label>
+      <input
+        type="text"
+        id="user-names"
+        formControlName="fullName"
+        autocomplete="given-name"
+        [attr.aria-invalid]="
+          modalReservationForm.get('fullName')?.invalid &&
+          (modalReservationForm.get('fullName')?.touched ||
+            modalReservationForm.get('fullName')?.dirty)
+            ? 'true'
+            : null
+        "
+        [attr.aria-describedby]="
+          modalReservationForm.get('fullName')?.invalid &&
+          (modalReservationForm.get('fullName')?.touched ||
+            modalReservationForm.get('fullName')?.dirty)
+            ? 'user-names-error'
+            : null
+        "
+      />
+
+      @if (
+        modalReservationForm.get('fullName')?.invalid &&
+        (modalReservationForm.get('fullName')?.touched ||
+          modalReservationForm.get('fullName')?.dirty)
+      ) {
+        <span class="sh-reservation-field__error" id="user-names-error">
+          @if (modalReservationForm.get('fullName')?.hasError('required')) {
+            Introduce tu nombre.
+          }
+        </span>
+      }
     </article>
 
-    <article>
-      <label for="user-last-names">Apellidos:</label>
-      <input type="text" id="user-last-names" formControlName="lastName" />
+    <article class="sh-reservation-field">
+      <label for="user-last-names">Apellidos</label>
+      <input
+        type="text"
+        id="user-last-names"
+        formControlName="lastName"
+        autocomplete="family-name"
+        [attr.aria-invalid]="
+          modalReservationForm.get('lastName')?.invalid &&
+          (modalReservationForm.get('lastName')?.touched ||
+            modalReservationForm.get('lastName')?.dirty)
+            ? 'true'
+            : null
+        "
+        [attr.aria-describedby]="
+          modalReservationForm.get('lastName')?.invalid &&
+          (modalReservationForm.get('lastName')?.touched ||
+            modalReservationForm.get('lastName')?.dirty)
+            ? 'user-last-names-error'
+            : null
+        "
+      />
+      @if (
+        modalReservationForm.get('lastName')?.invalid &&
+        (modalReservationForm.get('lastName')?.touched ||
+          modalReservationForm.get('lastName')?.dirty)
+      ) {
+        <span class="sh-reservation-field__error" id="user-last-names-error">
+          @if (modalReservationForm.get('lastName')?.hasError('required')) {
+            Introduce tus apellidos.
+          }
+        </span>
+      }
     </article>
-
-    <article>
-      <label for="user-age">Edad:</label>
-      <input type="number" id="user-age" formControlName="age" />
+    <article class="sh-reservation-field">
+      <label for="user-age">Edad</label>
+      <input
+        type="number"
+        id="user-age"
+        formControlName="age"
+        min="1"
+        [attr.aria-invalid]="
+          modalReservationForm.get('age')?.invalid &&
+          (modalReservationForm.get('age')?.touched ||
+            modalReservationForm.get('age')?.dirty)
+            ? 'true'
+            : null
+        "
+        [attr.aria-describedby]="
+          modalReservationForm.get('age')?.invalid &&
+          (modalReservationForm.get('age')?.touched ||
+            modalReservationForm.get('age')?.dirty)
+            ? 'user-age-error'
+            : null
+        "
+      />
+      @if (
+        modalReservationForm.get('age')?.invalid &&
+        (modalReservationForm.get('age')?.touched ||
+          modalReservationForm.get('age')?.dirty)
+      ) {
+        <span class="sh-reservation-field__error" id="user-age-error">
+          @if (modalReservationForm.get('age')?.hasError('required')) {
+            Introduce tu edad.
+          } @else if (modalReservationForm.get('age')?.hasError('min')) {
+            La edad debe ser al menos 1.
+          }
+        </span>
+      }
     </article>
-
-    <article>
-      <label for="user-address">Dirección:</label>
-      <input type="text" id="user-address" formControlName="address" />
+    <article class="sh-reservation-field">
+      <label for="user-address">Dirección</label>
+      <input
+        type="text"
+        id="user-address"
+        formControlName="address"
+        autocomplete="street-address"
+        [attr.aria-invalid]="
+          modalReservationForm.get('address')?.invalid &&
+          (modalReservationForm.get('address')?.touched ||
+            modalReservationForm.get('address')?.dirty)
+            ? 'true'
+            : null
+        "
+        [attr.aria-describedby]="
+          modalReservationForm.get('address')?.invalid &&
+          (modalReservationForm.get('address')?.touched ||
+            modalReservationForm.get('address')?.dirty)
+            ? 'user-address-error'
+            : null
+        "
+      />
+      @if (
+        modalReservationForm.get('address')?.invalid &&
+        (modalReservationForm.get('address')?.touched ||
+          modalReservationForm.get('address')?.dirty)
+      ) {
+        <span class="sh-reservation-field__error" id="user-address-error">
+          @if (modalReservationForm.get('address')?.hasError('required')) {
+            Introduce tu dirección.
+          }
+        </span>
+      }
     </article>
-
-    <article>
-      <label for="user-email">Email:</label>
-      <input type="email" id="user-email" formControlName="email" />
+    <article class="sh-reservation-field">
+      <label for="user-email">Correo electrónico</label>
+      <input
+        type="email"
+        id="user-email"
+        formControlName="email"
+        autocomplete="email"
+        [attr.aria-invalid]="
+          modalReservationForm.get('email')?.invalid &&
+          (modalReservationForm.get('email')?.touched ||
+            modalReservationForm.get('email')?.dirty)
+            ? 'true'
+            : null
+        "
+        [attr.aria-describedby]="
+          modalReservationForm.get('email')?.invalid &&
+          (modalReservationForm.get('email')?.touched ||
+            modalReservationForm.get('email')?.dirty)
+            ? 'user-email-error'
+            : null
+        "
+      />
+      @if (
+        modalReservationForm.get('email')?.invalid &&
+        (modalReservationForm.get('email')?.touched ||
+          modalReservationForm.get('email')?.dirty)
+      ) {
+        <span class="sh-reservation-field__error" id="user-email-error">
+          @if (modalReservationForm.get('email')?.hasError('required')) {
+            Introduce tu correo electrónico.
+          } @else if (modalReservationForm.get('email')?.hasError('email')) {
+            Introduce un correo electrónico válido.
+          }
+        </span>
+      }
     </article>
-
-    <article>
-      <label for="user-seats">Número de asientos:</label>
-      <input type="number" id="user-seats" formControlName="numberSeats" />
+    <article class="sh-reservation-field">
+      <label for="user-seats">Número de asientos</label>
+      <input
+        type="number"
+        id="user-seats"
+        formControlName="numberSeats"
+        min="1"
+        max="4"
+        [attr.aria-invalid]="
+          modalReservationForm.get('numberSeats')?.invalid &&
+          (modalReservationForm.get('numberSeats')?.touched ||
+            modalReservationForm.get('numberSeats')?.dirty)
+            ? 'true'
+            : null
+        "
+        [attr.aria-describedby]="
+          modalReservationForm.get('numberSeats')?.invalid &&
+          (modalReservationForm.get('numberSeats')?.touched ||
+            modalReservationForm.get('numberSeats')?.dirty)
+            ? 'user-seats-error'
+            : null
+        "
+      />
+      @if (
+        modalReservationForm.get('numberSeats')?.invalid &&
+        (modalReservationForm.get('numberSeats')?.touched ||
+          modalReservationForm.get('numberSeats')?.dirty)
+      ) {
+        <span class="sh-reservation-field__error" id="user-seats-error">
+          @if (modalReservationForm.get('numberSeats')?.hasError('required')) {
+            Introduce el número de asientos.
+          } @else if (
+            modalReservationForm.get('numberSeats')?.hasError('min')
+          ) {
+            Selecciona al menos 1 asiento.
+          } @else if (
+            modalReservationForm.get('numberSeats')?.hasError('max')
+          ) {
+            Puedes seleccionar hasta 4 asientos.
+          }
+        </span>
+      }
     </article>
   </form>
 </app-modal>

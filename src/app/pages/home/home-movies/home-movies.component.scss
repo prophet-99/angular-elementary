@@ -33,3 +33,12 @@
   grid-template-columns: repeat(auto-fill, minmax(18.75rem, 1fr));
   gap: 3rem;
 }
+
+.sh-movie-link {
+  display: block;
+  border-radius: 1rem;
+  transition: transform 0.2s ease;
+
+  &:hover { transform: translateY(-4px); }
+  &:focus-visible { outline: 3px solid var(--primary-color); outline-offset: 4px; }
+}

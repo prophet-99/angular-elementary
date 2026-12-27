@@ -1,0 +1,39 @@
+<main class="movie-detail">
+  <a class="movie-detail__back" routerLink="/home">← Volver a películas</a>
+
+  @if (movie(); as film) {
+    <article class="movie-detail__layout">
+      <div class="movie-detail__poster">
+        @if (film.poster_path) {
+          <img [src]="film.poster_path | movieDbThumb" [alt]="'Cartel de ' + film.title" />
+        } @else {
+          <div class="movie-detail__placeholder">Imagen no disponible</div>
+        }
+      </div>
+      <div class="movie-detail__content">
+        <p class="movie-detail__eyebrow">DETALLE DE PELÍCULA</p>
+        <h1>{{ film.title }}</h1>
+        @if (film.original_title && film.original_title !== film.title) {
+          <p class="movie-detail__original">{{ film.original_title }}</p>
+        }
+        <div class="movie-detail__meta">
+          @if (film.release_date) { <span>{{ film.release_date.slice(0, 4) }}</span> }
+          @if (film.runtime) { <span>{{ film.runtime }} min</span> }
+          @if (film.vote_count > 0) { <span>★ {{ film.vote_average | number:'1.1-1' }} / 10</span> }
+        </div>
+        @if (film.genres.length) {
+          <div class="movie-detail__genres" aria-label="Géneros">
+            @for (genre of film.genres; track genre.id) { <span>{{ genre.name }}</span> }
+          </div>
+        }
+        <h2>Sinopsis</h2>
+        <p class="movie-detail__overview">{{ film.overview || 'Sinopsis no disponible.' }}</p>
+      </div>
+    </article>
+  } @else {
+    <section class="movie-detail__error" role="alert">
+      <h1>No pudimos cargar esta película</h1>
+      <p>Puede que no exista o que el servicio no esté disponible. Vuelve al inicio y prueba de nuevo.</p>
+    </section>
+  }
+</main>

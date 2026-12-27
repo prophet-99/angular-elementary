@@ -1,1 +1,8 @@
-<app-navbar /> <router-outlet />
+<app-navbar />
+@if (router.currentNavigation()) {
+  <div class="navigation-loading" role="status" aria-live="polite">
+    <span class="navigation-loading__spinner" aria-hidden="true"></span>
+    Cargando...
+  </div>
+}
+<router-outlet />

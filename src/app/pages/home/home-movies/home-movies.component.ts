@@ -8,13 +8,14 @@ import {
   ChangeDetectionStrategy
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
 
 import { map } from 'rxjs';
 
 import { TheMovieDbService } from '@core/services/the-movie-db.service';
 import { HomeCardComponent } from '@pages/home/home-card/home-card.component';
 
-const IMPORTS = [HomeCardComponent];
+const IMPORTS = [HomeCardComponent, RouterLink];
 
 @Component({
   selector: 'app-home-movies',

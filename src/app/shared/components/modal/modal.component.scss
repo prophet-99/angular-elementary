@@ -21,6 +21,11 @@
     background: var(--third-color);
     color: #fff;
   }
+  &__actions {
+    display: flex;
+    gap: 16px;
+    margin-top: 16px;
+  }
   &__close {
     position: absolute;
     top: 0.5rem;
